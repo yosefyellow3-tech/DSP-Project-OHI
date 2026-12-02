@@ -7,8 +7,10 @@ A standalone PyQt6 desktop application for interactively experimenting with imag
 Python 3.10+ is recommended.
 
 ```bash
-# Windows Command Prompt: source .venv/bin/activate
-# Windows PowerShell: .venv\\\\Scripts\\\\Activate.ps
+# Windows Command Prompt:
+source .venv/bin/activate
+# Windows PowerShell:
+.venv\\\\Scripts\\\\Activate.ps
 pip install -r requirements.txt
 ```
 
