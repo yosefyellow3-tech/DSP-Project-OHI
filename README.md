@@ -1,0 +1,75 @@
+# DSP Image Enhancement Workbench
+
+A standalone PyQt6 desktop application for interactively experimenting with image enhancement, spatial filters, edge detection, geometric transforms, FFT filters, synthetic noise, speech filtering, and batch export. It accepts multiple PNG, JPG, BMP, and TIFF files plus 16-bit PCM WAV audio.
+
+## Install
+
+Python 3.10+ is recommended.
+
+```bash
+# Windows Command Prompt: source .venv/bin/activate
+# Windows PowerShell: .venv\\\\Scripts\\\\Activate.ps
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+python image\_processing\_app.py
+```
+
+## Workflow
+
+1. Select **Add Images…** and choose one or more files.
+2. Select an image in the left sidebar.
+3. Adjust controls in the image tabs or open **Speech Processing** to import and process a WAV file. The processed preview is rebuilt from the original media on every change.
+4. Use **Save Current…** for the active image or **Process \& Export All…** to save every loaded image to a selected folder.
+5. Use **Reset Current** to remove the current pipeline's result.
+
+## Implemented techniques
+
+* Negative, piecewise contrast stretching, intensity clipping, logarithmic compression, and histogram equalization.
+* Arithmetic mean, Gaussian blur, geometric, harmonic, contraharmonic, median, max, min, midpoint, and alpha-trimmed mean filters.
+* 4/8-neighbor Laplacian sharpening, unsharp masking, and high-boost filtering.
+* Sobel and Canny edge detection, plus rotation and scaling with reflected borders.
+* Ideal, Butterworth, and Gaussian low/high-pass FFT filters, frequency Laplacian, and Butterworth band-reject filtering.
+* Gaussian, salt-and-pepper, uniform, exponential, and sinusoidal periodic noise generators.
+* Original/processed viewers, FFT magnitude preview, input validation, division-by-zero protection, and batch export.
+* WAV speech import and original/processed playback, time waveform, FFT spectrum, spectrogram, low-pass/high-pass filters, echo, and Wiener-style basic noise reduction.
+* Context-sensitive controls that hide irrelevant parameters, plus a speech-duration selector that limits processing and visualization to the selected initial portion of the WAV file.
+
+## Notes
+
+The FFT preview is shown when a frequency-domain image filter is active. Color images are processed with channel-safe spatial/intensity operations; FFT filtering is performed on luminance and returned as a compatible grayscale result for clarity. Speech processing currently supports 16-bit PCM WAV files and converts multi-channel WAV input to mono for analysis and playback. The source is intentionally a single Python module so it is easy to study or extend for a DSP lab.
+
+
+
+## Build a Windows EXE
+
+The project includes `dsp\_icon.ico`, `DSPImageWorkbench.spec`, and `build\_windows.ps1`. On Windows PowerShell, from the extracted project folder, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\\build\_windows.ps1
+```
+
+The script installs PyInstaller and the application dependencies, then creates the executable file.
+
+
+
+The executable is windowed (no console window). A native Windows EXE must be built on Windows because PyInstaller bundles platform-specific bootloaders.
+
+For stronger checks, also run the application with a representative image set:
+
+1. Load a small grayscale PNG, a color JPG, a transparent PNG, a TIFF, and a very large image.
+2. Select every control in every tab and move each slider to its minimum, midpoint, and maximum.
+3. Confirm that the preview never goes blank, crashes, or displays `Processing error`.
+4. Test zero-valued and all-white images with the geometric, harmonic, and contraharmonic filters.
+5. Test salt-and-pepper noise followed by min, max, and median filters.
+6. Test every frequency filter and confirm that the FFT spectrum appears.
+7. Save the current image as PNG, JPEG, and TIFF; reopen each output and compare dimensions and visual results.
+8. Load at least three images, run batch export, cancel halfway through, and confirm that completed outputs are valid and original files were not changed.
+9. Remove images one by one, including the active image and the last image, and confirm that the application remains usable.
+
+Useful acceptance criteria are: no unhandled traceback; every output is `uint8`, finite, and within 0–255; dimensions are preserved; reset exactly restores the original pixels; and batch output filenames are unique. If a test fails, record the input file type, image dimensions, selected tab/control values, and exact error text.
+
