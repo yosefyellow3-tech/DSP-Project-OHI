@@ -4,7 +4,7 @@ A standalone PyQt6 desktop application for interactively experimenting with imag
 
 ## Install
 
-Python 3.10+ is recommended. Open Command Prompt and run the following:
+Python 3.10+ is recommended. Open Command Prompt in the folder with the files and run the following:
 
 ```bash
 source .venv/bin/activate
