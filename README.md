@@ -8,13 +8,13 @@ Python 3.10+ is recommended. Open Windows PowerShell in the folder with the file
 
 ```bash
 python -m venv .v
-.venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 ```
 
 ## Run
 
 ```bash
+.venv\\Scripts\\Activate.ps1
 python image_processing_app.py
 ```
 
