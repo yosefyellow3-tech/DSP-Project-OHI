@@ -4,11 +4,9 @@ A standalone PyQt6 desktop application for interactively experimenting with imag
 
 ## Install
 
-Python 3.10+ is recommended.
+Python 3.10+ is recommended. Open Command Prompt and run the following. 
 
 ```bash
- 
-# Linux/macOS
 source .venv/bin/activate
 # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
@@ -56,12 +54,6 @@ python image_processing_app.py
 
 The FFT preview is shown when a frequency-domain image filter is active. Color images are processed with channel-safe spatial/intensity operations; FFT filtering is performed on luminance and returned as a compatible grayscale result for clarity. Speech processing currently supports 16-bit PCM WAV files and converts multi-channel WAV input to mono for analysis and playback. The source is intentionally a single Python module so it is easy to study or extend for a DSP lab.
 
-
-After installing the dependencies, run:
-
-```bash
-python -m unittest -v test_processing.py
-```
 
 ## Build a Windows EXE
 
