@@ -1,6 +1,8 @@
 # DSP Image Enhancement Workbench
 
-A standalone PyQt6 desktop application for interactively experimenting with image enhancement, spatial filters, edge detection, geometric transforms, FFT filters, synthetic noise, speech filtering, and batch export. It accepts multiple PNG, JPG, BMP, and TIFF files plus 16-bit PCM WAV audio. Every file can be opened in notepad to check the safety of the code for potential virus threats.
+A standalone PyQt6 desktop application for interactively experimenting with image enhancement, spatial filters, edge detection, geometric transforms, FFT filters, synthetic noise, speech filtering, and batch export. It accepts multiple PNG, JPG, BMP, and TIFF files plus 16-bit PCM WAV audio. 
+
+Every file can be opened in notepad to check the safety of the code for potential virus threats.
 
 ## Install
 
