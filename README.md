@@ -11,13 +11,13 @@ Python 3.10+ is recommended. Open Windows PowerShell in the folder with the file
 ```bash
 python -m venv .venv
 pip install -r requirements.txt
-```
-
-## Run
-
-```bash
 .venv\\Scripts\\Activate.ps1
 python image_processing_app.py
+```
+
+## Alternatively run:
+```bash
+run_signal_processing_app.bat
 ```
 
 ## Workflow
