@@ -22,7 +22,9 @@ run_signal_processing_app.bat
 
 ## Workflow
 
-1. Select **Add Images…** and choose one or more files.
+1. Select **Image Processing** or **Speech Processing**.
+
+1. Select **Import Images…** and choose one or more files.
 
 1. Select an image in the left sidebar.
 
@@ -31,6 +33,7 @@ run_signal_processing_app.bat
 1. Use **Save Current…** for the active image or **Process & Export All…** to save every loaded image to a selected folder.
 
 1. Use **Reset Current** to remove the current pipeline's result.
+
 
 ## Implemented techniques
 
@@ -48,7 +51,7 @@ run_signal_processing_app.bat
 
 - Original/processed viewers, FFT magnitude preview, input validation, division-by-zero protection, and batch export.
 
-- WAV speech import and original/processed playback, time waveform, FFT spectrum, spectrogram, low-pass/high-pass filters, echo, and Wiener-style basic noise reduction.
+- WAV speech import and original/processed playback, time waveform, FFT spectrum, spectrogram, low-pass/high-pass filters, echo, Volume boosting, and Wiener-style basic noise reduction.
 
 - Context-sensitive controls that hide irrelevant parameters, plus a speech-duration selector that limits processing and visualization to the selected initial portion of the WAV file.
 
